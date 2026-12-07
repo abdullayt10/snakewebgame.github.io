@@ -34,23 +34,26 @@
       border: 2px solid #ff3b5c;
       border-radius: 10px;
       box-shadow: 0 0 15px rgba(255, 59, 92, 0.4);
-      max-width: 95vw;
+      max-width: 90vw;
       max-height: 60vh;
     }
     
     .mobile-controls {
-      display: grid;
-      grid-template-columns: repeat(3, 65px);
-      grid-template-rows: repeat(2, 65px);
-      gap: 8px;
-      margin-top: 10px; 
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
     }
+
     .btn {
       background-color: #5c1622;
       color: #ff5c77;
       border: 2px solid #ff3b5c;
-      border-radius: 10px;
-      font-size: 22px;
+      border-radius: 12px;
+      width: 65px;
+      height: 65px;
+      font-size: 24px;
       font-weight: bold;
       display: flex;
       justify-content: center;
@@ -64,23 +67,20 @@
       background-color: #ff3b5c;
       color: #fff;
     }
-    .up { grid-column: 2; grid-row: 1; }
-    .left { grid-column: 1; grid-row: 2; }
-    .down { grid-column: 2; grid-row: 2; }
-    .right { grid-column: 3; grid-row: 2; }
   </style>
 </head>
 <body>
 
   <h1>Snake Game</h1>
   <div class="score-board" id="scoreBoard">Score: 0</div>
+  
   <canvas id="gameCanvas" width="400" height="400"></canvas>
 
   <div class="mobile-controls">
-    <div class="btn up" onclick="changeDirection('UP')">▲</div>
-    <div class="btn left" onclick="changeDirection('LEFT')">◀</div>
-    <div class="btn down" onclick="changeDirection('DOWN')">▼</div>
-    <div class="btn right" onclick="changeDirection('RIGHT')">▶</div>
+    <div class="btn" onclick="changeDirection('LEFT')">◀</div>
+    <div class="btn" onclick="changeDirection('UP')">▲</div>
+    <div class="btn" onclick="changeDirection('DOWN')">▼</div>
+    <div class="btn" onclick="changeDirection('RIGHT')">▶</div>
   </div>
 
   <script>
@@ -165,7 +165,7 @@
       return false;
     }
 
-    game = setInterval(drawGame, 150);
+    game = setInterval(drawGame, 200);
   </script>
 </body>
 </html>

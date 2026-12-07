@@ -16,41 +16,41 @@
       background-color: #1c0508;
       color: #fff0f2;
       font-family: 'Space Grotesk', sans-serif;
-      overflow: hidden; 
+      overflow: hidden;
+    }
+    h1 {
+      margin: 5px 0;
+      color: #ff3b5c;
+      font-size: 22px;
+    }
+    .score-board {
+      font-size: 18px;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #d6a3aa;
     }
     canvas {
       background-color: #2d090f;
       border: 2px solid #ff3b5c;
       border-radius: 10px;
-      box-shadow: 0 0 20px rgba(255, 59, 92, 0.4);
-      max-width: 90vw;
+      box-shadow: 0 0 15px rgba(255, 59, 92, 0.4);
+      max-width: 95vw;
       max-height: 60vh;
     }
-    h1 {
-      margin: 10px 0;
-      color: #ff3b5c;
-      font-size: 24px;
-    }
-    .score-board {
-      font-size: 18px;
-      margin-bottom: 10px;
-      font-weight: bold;
-    }
-    
     
     .mobile-controls {
       display: grid;
-      grid-template-columns: repeat(3, 60px);
-      grid-template-rows: repeat(2, 60px);
-      gap: 10px;
-      margin-top: 20px;
+      grid-template-columns: repeat(3, 65px);
+      grid-template-rows: repeat(2, 65px);
+      gap: 8px;
+      margin-top: 10px; 
     }
     .btn {
       background-color: #5c1622;
       color: #ff5c77;
       border: 2px solid #ff3b5c;
       border-radius: 10px;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: bold;
       display: flex;
       justify-content: center;
@@ -58,6 +58,7 @@
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
     .btn:active {
       background-color: #ff3b5c;
@@ -75,7 +76,6 @@
   <div class="score-board" id="scoreBoard">Score: 0</div>
   <canvas id="gameCanvas" width="400" height="400"></canvas>
 
-  
   <div class="mobile-controls">
     <div class="btn up" onclick="changeDirection('UP')">▲</div>
     <div class="btn left" onclick="changeDirection('LEFT')">◀</div>
@@ -95,7 +95,6 @@
     let score = 0;
     let game;
 
-    
     document.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft") changeDirection("LEFT");
       else if (event.key === "ArrowUp") changeDirection("UP");
@@ -103,7 +102,6 @@
       else if (event.key === "ArrowDown") changeDirection("DOWN");
     });
 
-  
     function changeDirection(newDir) {
       if (newDir === "LEFT" && direction !== "RIGHT") direction = "LEFT";
       else if (newDir === "UP" && direction !== "DOWN") direction = "UP";
@@ -115,13 +113,11 @@
       ctx.fillStyle = "#2d090f";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    
       ctx.fillStyle = "#ff3b5c";
       ctx.beginPath();
       ctx.arc(food.x + box/2, food.y + box/2, box/2 - 2, 0, Math.PI * 2);
       ctx.fill();
 
-      
       for (let i = 0; i < snake.length; i++) {
         ctx.fillStyle = i === 0 ? "#ff5c77" : "#d6a3aa";
         ctx.fillRect(snake[i].x, snake[i].y, box, box);
@@ -135,6 +131,12 @@
       if (direction === "RIGHT") snakeX += box;
       if (direction === "DOWN") snakeY += box;
 
+      if (snakeX < 0) snakeX = canvas.width - box;
+      else if (snakeX >= canvas.width) snakeX = 0;
+      
+      if (snakeY < 0) snakeY = canvas.height - box;
+      else if (snakeY >= canvas.height) snakeY = 0;
+
       if (snakeX === food.x && snakeY === food.y) {
         score++;
         scoreBoard.innerText = "Score: " + score;
@@ -145,8 +147,7 @@
 
       let newHead = { x: snakeX, y: snakeY };
 
-      
-      if (snakeX < 0 || snakeX >= canvas.width || snakeY < 0 || snakeY >= canvas.height || collision(newHead, snake)) {
+      if (collision(newHead, snake)) {
         clearInterval(game);
         setTimeout(() => {
           alert("Game Over! Score: " + score);
@@ -164,7 +165,7 @@
       return false;
     }
 
-    game = setInterval(drawGame, 120);
+    game = setInterval(drawGame, 150);
   </script>
 </body>
 </html>
